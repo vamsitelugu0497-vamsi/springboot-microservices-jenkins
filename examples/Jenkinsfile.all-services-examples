@@ -1,0 +1,19 @@
+// Each of your 10 services needs only a few lines.
+
+// 1. Java / Maven
+standardPipeline(name: 'orders-service', buildTool: 'maven')
+
+// 2. Java / Gradle
+standardPipeline(name: 'payments-service', buildTool: 'gradle',
+                 sonarCmd: './gradlew sonar')
+
+// 3. Node.js
+standardPipeline(name: 'gateway', buildTool: 'npm', sonar: false)
+
+// 4. Python
+standardPipeline(name: 'recommendation-service', buildTool: 'python',
+                 sonarCmd: 'sonar-scanner')
+
+// 5. Go
+standardPipeline(name: 'inventory-service', buildTool: 'go', trivy: true,
+                 slackChannel: '#team-inventory')

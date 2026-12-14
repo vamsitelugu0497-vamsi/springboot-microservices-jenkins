@@ -1,0 +1,6 @@
+@Library('company-shared-lib@main') _
+
+standardPipeline(
+    name      : 'orders-service',
+    buildTool : 'maven'
+)
